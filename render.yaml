@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: dataforseo-mcp
+    runtime: node
+    plan: starter
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    envVars:
+      - key: PORT
+        value: "3001"
+      - key: DATAFORSEO_LOGIN
+        sync: false  # Set manually in Render dashboard
+      - key: DATAFORSEO_PASSWORD
+        sync: false  # Set manually in Render dashboard
+    healthCheckPath: /health
